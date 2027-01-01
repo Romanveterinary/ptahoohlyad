@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#121F1A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ПтахоОгляд" />
+  <title>ПтахоОгляд — офлайн-аналіз</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="./icons/icon-192.png" alt="ПтахоОгляд" />
+        <div>
+          <h1>ПтахоОгляд</h1>
+          <p>Офлайн • iPhone, Android, ПК</p>
+        </div>
+      </div>
+      <button id="aboutBtn" class="icon-btn" aria-label="Про програму">i</button>
+    </header>
+
+    <div id="modelStatus" class="status-pill">
+      <span id="statusDot" class="dot"></span>
+      <span id="statusText">Завантаження моделі...</span>
+    </div>
+
+    <section id="homeView" style="display:flex; flex-direction:column; gap:12px;">
+      <div class="card" style="border-left:4px solid #00e676; padding:12px 14px;">
+        <div style="font-size:13.5px; font-weight:800; color:#00e676; margin-bottom:3px;">
+          Робити фото саме посліду птиці
+        </div>
+        <div style="font-size:12.5px; color:#c8cfd9; line-height:1.4;">
+          Знімайте свіжий послід крупним планом при хорошому освітленні. Фото самої птиці чи внутрішніх органів не підходять для цієї моделі.
+        </div>
+      </div>
+      <button id="cameraBtn" class="btn btn-primary" type="button">📷 ЗРОБИТИ ФОТО ПОСЛІДУ</button>
+      <button id="galleryBtn" class="btn btn-secondary" type="button">🖼️ ВИБРАТИ З ГАЛЕРЕЇ</button>
+      <button id="refBtn" class="btn btn-outline" type="button">📖 ДОВІДНИК ХВОРОБ (4)</button>
+
+      <input id="cameraInput" type="file" accept="image/*" capture="environment" class="hidden" />
+      <input id="galleryInput" type="file" accept="image/*" class="hidden" />
+    </section>
+
+    <section id="resultView" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+      <div id="previewWrap" class="preview-wrap">
+        <img id="previewImg" alt="Вибране фото" />
+      </div>
+
+      <div id="resultCard" class="card hidden">
+        <div style="font-size:12px; color:#9aa2ad; margin-bottom:4px;">Найімовірніше:</div>
+        <div class="result-header">
+          <div id="topTitle" class="result-title">—</div>
+          <div id="topPercent" class="result-percent">—</div>
+        </div>
+        <div id="barsContainer"></div>
+      </div>
+
+      <div id="topDiseaseCard" class="card disease-card hidden"></div>
+
+      <div class="btn-row">
+        <button id="retryCameraBtn" class="btn btn-primary" type="button">Камера</button>
+        <button id="retryGalleryBtn" class="btn btn-secondary" type="button">Галерея</button>
+      </div>
+      <button id="backHomeFromResult" class="btn btn-outline" type="button">← На головну</button>
+    </section>
+
+    <section id="refView" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+      <button id="backHomeFromRef" class="btn btn-outline" type="button">← На головну</button>
+      <div id="refList" style="display:flex; flex-direction:column; gap:12px;"></div>
+    </section>
+
+    <div class="card disclaimer">
+      <strong>Орієнтир, не остаточний діагноз</strong>
+      Модель визначає 4 стани за фото посліду птиці: Кокцидіоз, Здорова, Хвороба Ньюкасла, Сальмонельоз.
+      Після першого відкриття працює офлайн. Для iPhone: Safari → «Поділитися» → «На екран «Додому»».
+    </div>
+  </main>
+
+  <div id="aboutModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h2>Про програму</h2>
+      <p><strong>ПтахоОгляд (PWA)</strong> — офлайн веб-додаток українською мовою для iPhone, Android і ПК. Без логіну, реклами й відправки фото на сервер.</p>
+      <p>Джерело відкритої моделі (DenseNet, 4 класи посліду птиці):</p>
+      <a href="https://github.com/oualidrouabah/poultry-disease-detection-app" target="_blank" rel="noopener">
+        https://github.com/oualidrouabah/poultry-disease-detection-app
+      </a>
+      <p style="color:#ffc400;">Важливо: результат є допоміжним орієнтиром і не замінює лабораторне дослідження та огляд ветлікаря.</p>
+      <button id="closeAboutBtn" class="btn btn-primary" type="button" style="padding:12px;">Закрити</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
